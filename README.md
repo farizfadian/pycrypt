@@ -20,7 +20,7 @@ If you're coming from Java/Spring Boot world and need to share encrypted configu
 - ✅ **Multiple encryption algorithms** - From legacy Jasypt to modern AES-256-GCM
 - ✅ **Config file loaders** - Load .env, YAML, JSON with auto-decryption
 - ✅ **CLI tool included** - Encrypt/decrypt from command line
-- ✅ **Cross-platform** - Works with GoCrypt (Go), NodeCrypt (Node.js), RustCrypt (Rust), PHPCrypt (PHP) and Java Jasypt
+- ✅ **Cross-platform** - Works with GoCrypt (Go), NodeCrypt (Node.js), RustCrypt (Rust), PHPCrypt (PHP), JavaCrypt (Java) and Java Jasypt
 
 ---
 
@@ -88,7 +88,7 @@ enc = Encryptor(password)
 # For compatibility with Java Jasypt (default algorithm)
 enc = JasyptEncryptor(password)
 
-# Stronger, for sharing with GoCrypt/NodeCrypt/RustCrypt/PHPCrypt only
+# Stronger, for sharing with GoCrypt/NodeCrypt/RustCrypt/PHPCrypt/JavaCrypt only
 # (Java Jasypt cannot read it)
 enc = JasyptStrongEncryptor(password)
 ```
@@ -119,6 +119,8 @@ enc = JasyptStrongEncryptor(password)
 Java Jasypt 1.9.3 strong mode writes `salt ‖ random IV ‖ ciphertext`. The family derives the IV
 from PBKDF2 and writes `salt ‖ ciphertext`, so `JasyptStrongEncryptor` values cannot be read by Java,
 and Java strong values cannot be read by the family. Use `JasyptEncryptor` when Java is involved.
+To read the default or `--jasypt-strong` modes from Java, use [JavaCrypt](https://github.com/farizfadian/javacrypt):
+it implements all three modes.
 
 ### Decrypt Values from Java
 
@@ -137,8 +139,8 @@ decrypted = enc.decrypt_prefixed("ENC(xxxFromJavaxxx)")  # ✅ Works!
 ```python
 from pycrypt import JasyptEncryptor
 
-# Encryptor (default) is shared by Python, Go, Node.js, Rust and PHP.
-# Use JasyptEncryptor when Java must read the value too.
+# Encryptor (default) is shared by Python, Go, Node.js, Rust, PHP and Java (JavaCrypt).
+# Use JasyptEncryptor when Java Jasypt itself must read the value too.
 enc = JasyptEncryptor(shared_password)
 encrypted = enc.encrypt_with_prefix("shared_secret")
 
@@ -386,6 +388,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [NodeCrypt](https://github.com/farizfadian/nodecrypt) - Jasypt-like encryption for Node.js
 - [PHPCrypt](https://github.com/farizfadian/phpcrypt) - Jasypt-like encryption for PHP
 - [RustCrypt](https://github.com/farizfadian/rustcrypt) - Jasypt-like encryption for Rust
+- [JavaCrypt](https://github.com/farizfadian/javacrypt) - Jasypt-like encryption for Java 8+ (all three modes)
 - [Jasypt](http://www.jasypt.org/) - Original Java library
 
 ---
