@@ -388,7 +388,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [NodeCrypt](https://github.com/farizfadian/nodecrypt) - Jasypt-like encryption for Node.js
 - [PHPCrypt](https://github.com/farizfadian/phpcrypt) - Jasypt-like encryption for PHP
 - [RustCrypt](https://github.com/farizfadian/rustcrypt) - Jasypt-like encryption for Rust
-- [JavaCrypt](https://github.com/farizfadian/javacrypt) - Jasypt-like encryption for Java 8+ (all three modes)
+- [JavaCrypt](https://github.com/farizfadian/javacrypt) - Jasypt-like encryption for Java 8+ (all three modes; Maven Central: `io.github.farizfadian:javacrypt:1.0.0`)
 - [Jasypt](http://www.jasypt.org/) - Original Java library
 
 ---
