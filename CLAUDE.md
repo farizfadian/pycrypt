@@ -37,6 +37,7 @@ Token       : PYPI_API_TOKEN in GitHub Secrets (✅ Active, no expiry)
 │   📦 NodeCrypt  github.com/farizfadian/nodecrypt   (Node.js)    │
 │   🐘 PHPCrypt   github.com/farizfadian/phpcrypt    (PHP)        │
 │   🦀 RustCrypt  github.com/farizfadian/rustcrypt   (Rust)       │
+│   ☕ JavaCrypt  github.com/farizfadian/javacrypt   (Java)       │
 │   ☕ Jasypt     jasypt.org                         (Java)       │
 │                                                                  │
 │   SAME MODE ON BOTH SIDES: default, --jasypt, --jasypt-strong  │
@@ -47,13 +48,20 @@ Token       : PYPI_API_TOKEN in GitHub Secrets (✅ Active, no expiry)
 An `ENC(...)` value does not record its algorithm, so both sides must use the same mode.
 Verified 2026-11-19 with the released CLIs (PyCrypt 1.0.1, GoCrypt, RustCrypt, NodeCrypt, Jasypt 1.9.3 jar):
 
-| Mode (CLI flag) | Class | Go / Node / Rust / PHP | Java Jasypt |
-|-----------------|-------|------------------------|-------------|
+| Mode (CLI flag) | Class | Go / Node / Rust / PHP / JavaCrypt | Java Jasypt |
+|-----------------|-------|------------------------------------|-------------|
 | (none) | `Encryptor` | ✅ since PyCrypt 1.0.1 | ❌ no such mode |
 | `--jasypt` | `JasyptEncryptor` | ✅ (NodeCrypt on Node 17+ needs `NODE_OPTIONS=--openssl-legacy-provider`) | ✅ |
 | `--jasypt-strong` | `JasyptStrongEncryptor` | ✅ | ❌ Java writes a random IV after the salt |
 
 PHPCrypt was checked by reading its code only; PHP was not installed on the test machine.
+
+JavaCrypt 1.0.0 (the GitHub Release jar, `java -jar javacrypt-1.0.0.jar ...`) ↔ PyCrypt 1.0.1: 24/24 on
+2026-12-08. That covers all three modes, both directions, on Windows, with ASCII values.
+
+- When a `-v` value contains `?`, JavaCrypt prints a warning on stderr (Java on Windows receives arguments as Cp1252).
+- Stdout stays a clean `ENC(...)`. In scripts, keep stderr out of the captured value.
+- Java Jasypt itself reads only `--jasypt`. JavaCrypt is the Java way to read the other two modes.
 
 ### Default-mode wire format (must match the family byte for byte)
 
@@ -146,7 +154,7 @@ config = loader.load_env_file(".env")
 | CI | ✅ GitHub Actions (multi-OS, multi-Python version; 3.8/3.9 run on ubuntu-24.04 because Ubuntu 26.04 has no builds for them) |
 | Release | ✅ Auto-publish on `git tag v*` + `git push origin v*` |
 | Token | PYPI_API_TOKEN in GitHub Secrets (✅ Active, no expiry) |
-| Cross-language tested | ✅ See the mode table above (Python ↔ Go/Node/Rust both ways; Java for `--jasypt`) |
+| Cross-language tested | ✅ See the mode table above (Python ↔ Go/Node/Rust/JavaCrypt both ways; Java Jasypt for `--jasypt`) |
 
 ### How to release a new version:
 ```bash
