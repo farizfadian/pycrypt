@@ -62,6 +62,8 @@ JavaCrypt 1.0.0 (the GitHub Release jar, `java -jar javacrypt-1.0.0.jar ...`) â†
 - When a `-v` value contains `?`, JavaCrypt prints a warning on stderr (Java on Windows receives arguments as Cp1252).
 - Stdout stays a clean `ENC(...)`. In scripts, keep stderr out of the captured value.
 - Java Jasypt itself reads only `--jasypt`. JavaCrypt is the Java way to read the other two modes.
+- Published on Maven Central as `io.github.farizfadian:javacrypt:1.0.0` (checked 2026-12-08: HTTP 200, and the jar is
+  identical to the GitHub Release asset). The search.maven.org index can lag for hours, so check repo1.maven.org instead.
 
 ### Default-mode wire format (must match the family byte for byte)
 
