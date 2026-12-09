@@ -16,7 +16,7 @@ License     : MIT
 Package     : pycrypt-jasypt (PyPI)
 Dependencies: pycryptodome>=3.19.0
 Created     : December 2024
-Status      : ✅ PUBLISHED & TESTED (v1.0.1)
+Status      : ✅ PUBLISHED & TESTED (v1.0.2)
 Install     : pip install pycrypt-jasypt
 Registry    : PyPI (pypi.org/project/pycrypt-jasypt/)
 Release     : Auto-publish via GitHub Actions on tag push (v*)
@@ -150,7 +150,8 @@ config = loader.load_env_file(".env")
 
 | Item | Status |
 |------|--------|
-| Published | ✅ v1.0.1 on PyPI |
+| Published | ✅ v1.0.2 on PyPI (2026-12-10; CLI help, test and docs only, same wire format as 1.0.1) |
+| 1.0.0 | ⚠️ Default mode unreadable by the family. Yanking it on pypi.org is suggested; it needs Fariz's PyPI login (web UI) |
 | Install | `pip install pycrypt-jasypt` |
 | Import | `from pycrypt import JasyptEncryptor` (the PyPI name is `pycrypt-jasypt`, the package is `pycrypt`) |
 | CI | ✅ GitHub Actions (multi-OS, multi-Python version; 3.8/3.9 run on ubuntu-24.04 because Ubuntu 26.04 has no builds for them) |
