@@ -127,6 +127,13 @@ and Java strong values cannot be read by the family. Use `JasyptEncryptor` when 
 To read the default or `--jasypt-strong` modes from Java, use [JavaCrypt](https://github.com/farizfadian/javacrypt):
 it implements all three modes.
 
+The family's compatibility matrix, [crypt-family-compat](https://github.com/farizfadian/crypt-family-compat),
+installs every member from its release and lets each one decrypt what every other one encrypted, in all three
+modes, with Java Jasypt 1.9.3 as an outside reference. Its Linux run on 2026-12-10
+([run 48418142912](https://github.com/farizfadian/crypt-family-compat/actions/runs/48418142912)) tested PyCrypt
+1.0.2 from PyPI: 1470 cells, 1220 passed and none failed. The other 250 are pairs that cannot work by design,
+such as Java Jasypt with the default or strong mode.
+
 ### Decrypt Values from Java
 
 ```python
@@ -395,6 +402,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [RustCrypt](https://github.com/farizfadian/rustcrypt) - Jasypt-like encryption for Rust
 - [JavaCrypt](https://github.com/farizfadian/javacrypt) - Jasypt-like encryption for Java 8+ (all three modes; Maven Central: `io.github.farizfadian:javacrypt:1.0.0`)
 - [Jasypt](http://www.jasypt.org/) - Original Java library
+- [crypt-family-compat](https://github.com/farizfadian/crypt-family-compat) - Cross-language compatibility matrix for the whole family
 
 ---
 
