@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 No change to encryption, decryption or the wire format.
 
+**1.0.0 was yanked on PyPI on 2026-12-10.** Its default mode (16-byte GCM nonce) cannot be read by the other
+family members. `pip install pycrypt-jasypt` now skips it. `pycrypt-jasypt==1.0.0` still installs, with
+a warning that shows the reason.
+
 ### Fixed
 - CLI help for `--jasypt-strong` no longer reads as Java Jasypt compatible. It now says: "Use the family's
   strong algorithm (PBKDF2 + AES-256-CBC). Java Jasypt cannot read it." This matches GoCrypt and RustCrypt.

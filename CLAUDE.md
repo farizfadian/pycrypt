@@ -151,13 +151,24 @@ config = loader.load_env_file(".env")
 | Item | Status |
 |------|--------|
 | Published | ✅ v1.0.2 on PyPI (2026-12-10; CLI help, test and docs only, same wire format as 1.0.1) |
-| 1.0.0 | ⚠️ Default mode unreadable by the family. Yanking it on pypi.org is suggested; it needs Fariz's PyPI login (web UI) |
+| 1.0.0 | 🚫 Yanked on PyPI 2026-12-10: default mode unreadable by the family. `pip install pycrypt-jasypt` skips it; `==1.0.0` still installs with a warning |
 | Install | `pip install pycrypt-jasypt` |
 | Import | `from pycrypt import JasyptEncryptor` (the PyPI name is `pycrypt-jasypt`, the package is `pycrypt`) |
-| CI | ✅ GitHub Actions (multi-OS, multi-Python version; 3.8/3.9 run on ubuntu-24.04 because Ubuntu 26.04 has no builds for them) |
+| CI | ✅ GitHub Actions (multi-OS, multi-Python version; 3.8/3.9 run on ubuntu-24.04 because Ubuntu 26.04 has no builds for them). Skipped for docs-only changes (`paths-ignore: **.md, LICENSE`) |
 | Release | ✅ Auto-publish on `git tag v*` + `git push origin v*` |
 | Token | PYPI_API_TOKEN in GitHub Secrets (✅ Active, no expiry) |
 | Cross-language tested | ✅ See the mode table above (Python ↔ Go/Node/Rust/JavaCrypt both ways; Java Jasypt for `--jasypt`) |
+
+### How changes land (Fariz's rule, 2026-12-10)
+
+| Change | How | Wait for CI? |
+|--------|-----|--------------|
+| Docs only (`*.md`, LICENSE) | commit and push straight to `main` | no (CI skips these) |
+| Code, tests, `pyproject.toml`, workflows | pull request, rebase merge, delete the branch | yes, before merging |
+| Release tag `v*` | from `main` | `main` must be green first: a PyPI version cannot be reused |
+
+macOS runners on GitHub have been scarce: jobs can queue for 20+ minutes or get cancelled with "not acquired by Runner".
+That is a GitHub capacity problem, not a test failure. Re-run with `gh run rerun <id> --failed`.
 
 ### How to release a new version:
 ```bash
