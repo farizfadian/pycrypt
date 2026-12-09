@@ -21,7 +21,7 @@ from .jasypt_compat import JasyptEncryptor, JasyptStrongEncryptor
 from .utils import is_encrypted
 
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 
 def get_password(args_password: Optional[str]) -> str:
@@ -190,7 +190,7 @@ def main():
     encrypt_parser.add_argument('-v', '--value', required=True, help='Value to encrypt')
     encrypt_parser.add_argument('--no-prefix', action='store_true', help="Don't wrap with ENC(...)")
     encrypt_parser.add_argument('--jasypt', action='store_true', help='Use Jasypt-compatible algorithm')
-    encrypt_parser.add_argument('--jasypt-strong', action='store_true', help='Use Jasypt strong algorithm')
+    encrypt_parser.add_argument('--jasypt-strong', action='store_true', help="Use the family's strong algorithm (PBKDF2 + AES-256-CBC). Java Jasypt cannot read it.")
     encrypt_parser.set_defaults(func=cmd_encrypt)
     
     # Decrypt command
@@ -198,7 +198,7 @@ def main():
     decrypt_parser.add_argument('-p', '--password', help='Encryption password')
     decrypt_parser.add_argument('-v', '--value', required=True, help='Value to decrypt')
     decrypt_parser.add_argument('--jasypt', action='store_true', help='Use Jasypt-compatible algorithm')
-    decrypt_parser.add_argument('--jasypt-strong', action='store_true', help='Use Jasypt strong algorithm')
+    decrypt_parser.add_argument('--jasypt-strong', action='store_true', help="Use the family's strong algorithm (PBKDF2 + AES-256-CBC). Java Jasypt cannot read it.")
     decrypt_parser.set_defaults(func=cmd_decrypt)
     
     # Encrypt-file command
@@ -207,7 +207,7 @@ def main():
     encrypt_file_parser.add_argument('-i', '--input', required=True, help='Input file path')
     encrypt_file_parser.add_argument('-o', '--output', help='Output file path')
     encrypt_file_parser.add_argument('--jasypt', action='store_true', help='Use Jasypt-compatible algorithm')
-    encrypt_file_parser.add_argument('--jasypt-strong', action='store_true', help='Use Jasypt strong algorithm')
+    encrypt_file_parser.add_argument('--jasypt-strong', action='store_true', help="Use the family's strong algorithm (PBKDF2 + AES-256-CBC). Java Jasypt cannot read it.")
     encrypt_file_parser.set_defaults(func=cmd_encrypt_file)
     
     # Decrypt-file command
@@ -216,7 +216,7 @@ def main():
     decrypt_file_parser.add_argument('-i', '--input', required=True, help='Input file path')
     decrypt_file_parser.add_argument('-o', '--output', help='Output file path')
     decrypt_file_parser.add_argument('--jasypt', action='store_true', help='Use Jasypt-compatible algorithm')
-    decrypt_file_parser.add_argument('--jasypt-strong', action='store_true', help='Use Jasypt strong algorithm')
+    decrypt_file_parser.add_argument('--jasypt-strong', action='store_true', help="Use the family's strong algorithm (PBKDF2 + AES-256-CBC). Java Jasypt cannot read it.")
     decrypt_file_parser.set_defaults(func=cmd_decrypt_file)
     
     args = parser.parse_args()
