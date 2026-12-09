@@ -75,7 +75,7 @@ print(config["DATABASE_PASSWORD"])  # actual_password
 |-----------|-----------|----------|----------|
 | `Encryptor` | AES-256-GCM | ⭐⭐⭐⭐⭐ | **Recommended** for new projects |
 | `JasyptStrongEncryptor` | PBEWithHmacSHA256AndAES_256 | ⭐⭐⭐⭐ | Shared with the family only (Java Jasypt cannot read it) |
-| `JasyptEncryptor` | PBEWithMD5AndDES | ⭐⭐ | Legacy Jasypt compatibility (the only mode Java can read) |
+| `JasyptEncryptor` | PBEWithMD5AndDES | ⭐⭐ | Legacy Jasypt compatibility (the only mode Java Jasypt can read) |
 
 ### Choose the Right Algorithm
 
@@ -92,6 +92,11 @@ enc = JasyptEncryptor(password)
 # (Java Jasypt cannot read it)
 enc = JasyptStrongEncryptor(password)
 ```
+
+> **Wrong passwords.** `Encryptor` (AES-GCM) always rejects a wrong password. The two Jasypt modes
+> use CBC without an authentication tag. A wrong password usually raises `ValueError`, but now and
+> then it returns garbage instead. With `JasyptEncryptor` this happened in 31 of 500,000 attempts
+> (about 1 in 16,000). Do not treat "no error" as proof that the password was right.
 
 ---
 

@@ -7,14 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [1.0.2] - 2026-12-10
+
+No change to encryption, decryption or the wire format.
+
+### Fixed
+- CLI help for `--jasypt-strong` no longer reads as Java Jasypt compatible. It now says: "Use the family's
+  strong algorithm (PBKDF2 + AES-256-CBC). Java Jasypt cannot read it." This matches GoCrypt and RustCrypt.
+
+### Tests
+- `test_wrong_password` (`JasyptEncryptor`) no longer fails at random.
+  - PBEWithMD5AndDES has no authentication tag. With a fresh salt, about 1 in 16,000 wrong-password
+    attempts returns garbage instead of raising (31 in 500,000 runs).
+  - The error is now required on a stored Java Jasypt 1.9.3 value, whose outcome is fixed. For a fresh value
+    the test only requires that the plaintext never comes back. This is the same fix as GoCrypt's.
 
 ### Documentation
 - **Corrected: `JasyptStrongEncryptor` is not compatible with Java Jasypt.** Verified against Jasypt 1.9.3:
   Java writes `salt ‖ random IV ‖ ciphertext`. This library, like the rest of the family, derives the IV from
   PBKDF2 and writes `salt ‖ ciphertext`. It stays compatible within the family. Use `JasyptEncryptor` for Java.
-- README: corrected the compatibility matrix. Added a note that both sides must use the same mode, and that
-  NodeCrypt on Node.js 17+ needs `--openssl-legacy-provider` for `--jasypt`.
+- README:
+  - corrected the compatibility matrix;
+  - added a note that both sides must use the same mode, and that NodeCrypt on Node.js 17+ needs
+    `--openssl-legacy-provider` for `--jasypt`;
+  - added a note that a wrong password in the Jasypt modes can return garbage instead of an error.
+- Added JavaCrypt (Java 8+, all three modes) to the family lists, with its Maven Central coordinates.
 
 ---
 

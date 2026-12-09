@@ -72,14 +72,30 @@ class TestJasyptEncryptor:
         assert decrypted == plaintext
     
     def test_wrong_password(self):
-        """Test decryption with wrong password fails."""
-        enc1 = JasyptEncryptor("correctPassword")
-        enc2 = JasyptEncryptor("wrongPassword")
-        
-        encrypted = enc1.encrypt("secret")
-        
+        """Test decryption with wrong password never returns the plaintext."""
+        # PBEWithMD5AndDES is CBC with padding and no authentication tag, so
+        # the padding check (and UTF-8 decoding) is all that can notice a
+        # wrong password.
+        wrong = JasyptEncryptor("wrongPassword")
+
+        # A stored value makes that check repeatable, because the salt is part
+        # of the value. This is the Java Jasypt 1.9.3 value for "hello" that
+        # GoCrypt's interop tests use; with this wrong password its padding is
+        # always invalid.
+        stored = "bLk+V1kO4Fe2jbl60zTdMg=="
+        assert JasyptEncryptor("gocrypt-interop-2026").decrypt(stored) == "hello"
         with pytest.raises(ValueError):
-            enc2.decrypt(encrypted)
+            wrong.decrypt(stored)
+
+        # With a fresh random salt, about 1 in 16,000 wrong-password attempts
+        # passes both checks by chance and returns garbage with no error
+        # (31 in 500,000 runs). Requiring an error here made this test fail
+        # at random. What must never come back is the plaintext.
+        encrypted = JasyptEncryptor("correctPassword").encrypt("secret")
+        try:
+            assert wrong.decrypt(encrypted) != "secret"
+        except ValueError:
+            pass
     
     def test_decrypt_map(self):
         """Test decrypting a map of values."""
