@@ -14,10 +14,15 @@
 name: CI
 
 on:
+  # Docs-only changes (Markdown, LICENSE) skip CI. A push that also touches
+  # any other file still runs the full matrix. Release tags are not affected
+  # (release.yml runs its own tests).
   push:
     branches: [ main, master, develop ]
+    paths-ignore: [ '**.md', 'LICENSE' ]
   pull_request:
     branches: [ main, master ]
+    paths-ignore: [ '**.md', 'LICENSE' ]
 
 jobs:
   test:
